@@ -6,7 +6,6 @@
 
 # Files Dependabot manages — @iwf-web/ci (incl. the bot user) can also review,
 # so the bot's auto-approval satisfies the code-owner requirement on these paths.
-# composer
 /composer.json @stefanfriedrich @iwf-web/developers-cms @iwf-web/ci
-# github-actions
 /.github/workflows/ @stefanfriedrich @iwf-web/developers-cms @iwf-web/ci
+/.devcontainer/ @stefanfriedrich @iwf-web/developers-cms @iwf-web/ci
