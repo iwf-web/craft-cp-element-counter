@@ -25,6 +25,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Add the shared scripts
+        uses: iwf-web/.github/actions/scripts@main
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -47,22 +50,22 @@ jobs:
       - name: Validate composer.json
         id: validate
         continue-on-error: true
-        run: bash .github/scripts/summarize-step.sh "composer validate" composer validate --strict --no-plugins
+        run: summarize-step.sh "composer validate" composer validate --strict --no-plugins
 
       - name: PHP-CS-Fixer (code style)
         id: cs-fixer
         continue-on-error: true
-        run: bash .github/scripts/summarize-step.sh "PHP-CS-Fixer" composer cs
+        run: summarize-step.sh "PHP-CS-Fixer" composer cs
 
       #- name: ECS (Craft coding standard)
       #  id: ecs
       #  continue-on-error: true
-      #  run: bash .github/scripts/summarize-step.sh "ECS" composer check-cs
+      #  run: summarize-step.sh "ECS" composer check-cs
 
       - name: PHPStan (static analysis)
         id: phpstan
         continue-on-error: true
-        run: bash .github/scripts/summarize-step.sh "PHPStan" composer phpstan
+        run: summarize-step.sh "PHPStan" composer phpstan
 
       - name: Fail if any check failed
         if: always()
