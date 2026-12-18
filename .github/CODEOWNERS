@@ -1,11 +1,9 @@
-# https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/about-code-owners
-# Last matching pattern wins. Only ONE listed owner needs to approve, not all.
+# https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+# The last matching pattern wins, and one of its owners has to approve.
 
-# Default owner for everything.
 * @stefanfriedrich @iwf-web/developers-cms
 
-# Files Dependabot manages — @iwf-web/ci (incl. the bot user) can also review,
-# so the bot's auto-approval satisfies the code-owner requirement on these paths.
-/composer.json @stefanfriedrich @iwf-web/developers-cms @iwf-web/ci
-/.github/workflows/ @stefanfriedrich @iwf-web/developers-cms @iwf-web/ci
-/.devcontainer/ @stefanfriedrich @iwf-web/developers-cms @iwf-web/ci
+# What Dependabot updates: the bot in @iwf-web/CI approves those pull requests, and its approval has to count.
+/.github/workflows/ @stefanfriedrich @iwf-web/developers-cms @iwf-web/CI
+/.devcontainer/ @stefanfriedrich @iwf-web/developers-cms @iwf-web/CI
+/composer.json @stefanfriedrich @iwf-web/developers-cms @iwf-web/CI
